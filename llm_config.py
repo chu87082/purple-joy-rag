@@ -16,13 +16,19 @@ CONFIG_FILE = BASE_DIR / "user_config.json"
 
 # 内置厂商预设（base_url 是“认家”的关键）
 PROVIDERS = {
-    "deepseek": {"label": "DeepSeek（默认）", "base_url": "https://api.deepseek.com", "model": "deepseek-chat"},
+    "xai":      {"label": "Grok / xAI（默认）", "base_url": "https://api.x.ai/v1", "model": "grok-4.7"},
+    "deepseek": {"label": "DeepSeek",        "base_url": "https://api.deepseek.com", "model": "deepseek-chat"},
     "openai":   {"label": "OpenAI",          "base_url": "https://api.openai.com/v1", "model": "gpt-4o-mini"},
     "qwen":     {"label": "通义千问（兼容模式）", "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1", "model": "qwen-plus"},
     "glm":      {"label": "智谱 GLM",         "base_url": "https://open.bigmodel.cn/api/paas/v4", "model": "glm-4-flash"},
     "ollama":   {"label": "本地 Ollama（离线/免费）", "base_url": "http://localhost:11434/v1", "model": "qwen2.5"},
     "custom":   {"label": "自定义（手填 base_url）", "base_url": "", "model": ""},
 }
+
+# 默认厂商（.env 未指定 DEEPSEEK_BASE_URL 时的回退，与 PROVIDERS 的默认项保持一致）
+_DEFAULT_PROVIDER = "xai"
+_DEFAULT_BASE_URL = PROVIDERS[_DEFAULT_PROVIDER]["base_url"]
+_DEFAULT_MODEL = PROVIDERS[_DEFAULT_PROVIDER]["model"]
 
 # 免费试用额度（元）。0 或负数表示不限制（用于开发者本人）。
 FREE_QUOTA_YUAN = 0.1
@@ -57,17 +63,17 @@ def effective_config() -> dict:
     env_key = os.getenv("DEEPSEEK_API_KEY")
     if u.get("api_key"):
         return {
-            "base_url": u.get("base_url") or os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
+            "base_url": u.get("base_url") or os.getenv("DEEPSEEK_BASE_URL", _DEFAULT_BASE_URL),
             "api_key": u["api_key"],
-            "model": u.get("model") or os.getenv("DEEPSEEK_MODEL", "deepseek-chat"),
+            "model": u.get("model") or os.getenv("DEEPSEEK_MODEL", _DEFAULT_MODEL),
             "provider": u.get("provider", "custom"),
             "source": "user",
         }
     return {
-        "base_url": os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
+        "base_url": os.getenv("DEEPSEEK_BASE_URL", _DEFAULT_BASE_URL),
         "api_key": env_key,
-        "model": os.getenv("DEEPSEEK_MODEL", "deepseek-chat"),
-        "provider": "deepseek",
+        "model": os.getenv("DEEPSEEK_MODEL", _DEFAULT_MODEL),
+        "provider": _DEFAULT_PROVIDER,
         "source": "env",
     }
 

@@ -1,6 +1,6 @@
 # 紫悦 RAG 智能体
 
-一个基于 **Streamlit + DeepSeek API** 的「RAG 学科知识问答智能体」。它能基于本地课程知识库做检索增强问答，也能切换成不同领域角色聊天。
+一个基于 **Streamlit + Grok（xAI API）** 的「RAG 学科知识问答智能体」，模型接入走 OpenAI 兼容协议，可在 Grok / DeepSeek / OpenAI / 通义 / 智谱 / Ollama 等厂商间一键切换。它能基于本地课程知识库做检索增强问答，也能切换成不同领域角色聊天。
 
 核心能力：
 - **课程知识问答**：数据结构、操作系统、计算机网络、数据库、Java、DeepSeek API 文档等多个知识库（各库正文需自行构建，见 `knowledge/README.md`）
@@ -8,7 +8,7 @@
 - **混合检索**：余弦候选池 30 → BM25 字符二元组融合（α=0.65）→ MMR 去冗余（λ=0.7）→ 首项锁定余弦最高分，保住 0.55 注入阈值语义
 - **引用溯源**：回答下方可展开查看「库名 · 来源文件 · 相似度」，定位到文件级
 - **会话持久化**：对话、角色、当前会话自动存到本地 JSON，刷新/重启不丢
-- **多厂商可插拔**：DeepSeek / OpenAI / 通义千问兼容模式 / 智谱 GLM / 本地 Ollama / 自定义 base_url
+- **多厂商可插拔**：默认走 Grok（`https://api.x.ai/v1`），也可切 DeepSeek / OpenAI / 通义千问兼容模式 / 智谱 GLM / 本地 Ollama / 自定义 base_url，无需改主流程
 
 > 说明：本仓库为**代码展示版**，不含论文全稿、内部协作文档、知识库正文与角色图片素材（版权原因，见文末「许可」）。角色外壳在缺图时自动回退为 emoji，不影响问答主流程。
 
@@ -19,7 +19,7 @@
 - Windows 10 / 11
 - Python **3.9+**（推荐 3.12，本项目在 3.12.14 验证）
 - 已安装依赖（见 `requirements.txt`）
-- 能访问 DeepSeek API（需自备 API Key）
+- 能访问所选模型厂商 API（默认 Grok，需自备 xAI API Key；也可切其他厂商）
 - 嵌入模型缓存 `.fastembed_cache/`（约 90MB，随项目附带，**离线可用**）
 
 安装依赖：
@@ -61,15 +61,15 @@ python check_env.py
 
 ## 三、首次运行注意
 
-1. **`.env` 必须配置三项**（在项目根目录新建 `.env`，已被 `.gitignore` 排除，切勿提交）：
+1. **`.env` 配置密钥**（在项目根目录新建 `.env`，已被 `.gitignore` 排除，切勿提交）。默认用 Grok：
 
    ```ini
-   DEEPSEEK_API_KEY=sk-你的真实密钥
-   DEEPSEEK_BASE_URL=https://api.deepseek.com
-   DEEPSEEK_MODEL=deepseek-flash
+   DEEPSEEK_API_KEY=xai-你的xAI密钥
+   DEEPSEEK_BASE_URL=https://api.x.ai/v1
+   DEEPSEEK_MODEL=grok-4.7
    ```
 
-   > 只有 `DEEPSEEK_API_KEY` 是必填的真实密钥；其余两项按需修改。
+   > 变量名前缀沿用 `DEEPSEEK_*` 以兼容旧代码，实际可填任意 OpenAI 兼容厂商。换厂商只需改 `BASE_URL` 与 `MODEL`：例如 DeepSeek（`https://api.deepseek.com` / `deepseek-chat`）、OpenAI（`https://api.openai.com/v1` / `gpt-4o-mini`）。也可完全不动 `.env`，直接在页面侧边栏「模型配置」里选厂商、填 Key（写入本地 `user_config.json`，同样不入库）。
 
 2. **嵌入模型已缓存**：`.fastembed_cache/` 内已下载 `BAAI/bge-small-zh-v1.5`，**无需联网即可检索**。
    - 若该目录缺失，首次运行会自动联网下载；下载失败见下方「常见问题」。
@@ -183,7 +183,7 @@ D:\Friendship_Castle\
 ## 八、数据与隐私
 
 - `conversations.json` / `favorites.json` / `.env` / `knowledge/*/_raw/` / `.fastembed_cache/` 均已在 `.gitignore` 中排除，**不会进入版本库**。
-- 对话内容仅保存在本机，除调用 DeepSeek API 生成回答外不会外传。
+- 对话内容仅保存在本机，除调用所选模型厂商 API（默认 Grok / xAI）生成回答外不会外传。
 - `user_config.json`（用户自填 API Key，明文）同样已被排除；分发/发布前请确认本机该文件未随包流出。
 
 ---
