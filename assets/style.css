@@ -1,0 +1,334 @@
+/* ============================================================
+   紫悦主题 CSS
+   ============================================================ */
+
+/* ===== 聊天气泡 ===== */
+[data-testid="stChatMessage"] {
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(123, 45, 142, 0.08);
+}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+    background-color: #E8DDF2;
+    border: 1px solid rgba(123, 45, 142, 0.15);
+}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) {
+    background-color: #FFFFFF;
+    border-left: 4px solid #7B2D8E;
+    border-top: 1px solid rgba(123, 45, 142, 0.08);
+    border-right: 1px solid rgba(123, 45, 142, 0.08);
+    border-bottom: 1px solid rgba(123, 45, 142, 0.08);
+}
+
+/* ===== 头像呼吸浮动 ===== */
+[data-testid="stChatMessage"] img {
+    animation: breathe 3s ease-in-out infinite;
+}
+@keyframes breathe {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-3px); }
+}
+
+/* ===== 输入框：保留外框，去掉内框 ===== */
+[data-testid="stChatInput"] textarea {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    outline: none !important;
+}
+[data-testid="stChatInput"] textarea:focus {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* ===== 按钮 ===== */
+.stButton > button {
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+.stButton > button:hover {
+    border-color: #7B2D8E;
+    color: #7B2D8E;
+    background-color: #F8F4FC;
+}
+
+/* ===== 标题 ===== */
+h1 {
+    color: #7B2D8E !important;
+}
+
+/* ===== 氛围背景 ===== */
+.stApp {
+    background: linear-gradient(180deg, #F8F4FC 0%, #FFFFFF 60%);
+}
+[data-testid="stSidebar"] > div:first-child {
+    background: linear-gradient(180deg, #EFE3F7 0%, #F8F4FC 100%);
+}
+[data-testid="stSidebar"] {
+    border-right: 1px solid rgba(123, 45, 142, 0.10);
+}
+
+/* ===== 紫悦状态卡片 ===== */
+.twilight-card {
+    background: linear-gradient(180deg, #F3EBFA 0%, #E8DDF2 100%);
+    border: 1px solid #D9C7EF;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(123, 45, 142, 0.12);
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+.twilight-card-label {
+    font-weight: bold;
+    color: #4A1B5C;
+    margin-bottom: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+.twilight-card-img {
+    border-radius: 12px;
+    max-width: 100%;
+    display: block;
+    margin: 0 auto;
+}
+
+/* ===== 去掉 stMarkdown 容器外套，让卡片紧贴 ===== */
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"]:has(.twilight-card) {
+    padding: 0 !important;
+    margin: 0;
+}
+
+/* ===== 消息淡入动画 ===== */
+[data-testid="stChatMessage"] {
+    animation: fadeInUp 0.45s ease-out;
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== A. 气泡 hover ===== */
+[data-testid="stChatMessage"] {
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+[data-testid="stChatMessage"]:hover {
+    box-shadow: 0 6px 18px rgba(123, 45, 142, 0.16);
+    border-color: rgba(123, 45, 142, 0.28);
+}
+
+/* ===== B. 侧边栏细节 ===== */
+
+/* 清空对话按钮：hover 增强 */
+[data-testid="stSidebar"] .stButton > button {
+    width: 100%;
+    border: 1px solid rgba(123, 45, 142, 0.20);
+    color: #4A1B5C;
+    background-color: #FBF7FE;
+}
+[data-testid="stSidebar"] .stButton > button:hover {
+    background-color: #7B2D8E;
+    color: #FFFFFF;
+    border-color: #7B2D8E;
+    box-shadow: 0 4px 12px rgba(123, 45, 142, 0.25);
+}
+
+/* 关于紫悦 expander：圆角 + 淡紫边 */
+[data-testid="stSidebar"] [data-testid="stExpander"] {
+    border: 1px solid #D9C7EF;
+    border-radius: 12px;
+    background-color: #FBF7FE;
+    overflow: hidden;
+}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary:hover {
+    background-color: #F3EBFA;
+    color: #7B2D8E;
+}
+
+/* 侧边栏上下留白 */
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+/* ===== 碧琪的小情报 ===== */
+.pinkie-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 8px 0 4px 0;
+}
+.pinkie-img {
+    width: 110px;
+    height: auto;
+    border-radius: 14px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+.pinkie-img:hover {
+    transform: scale(1.08) rotate(-3deg);
+    box-shadow: 0 6px 16px rgba(255, 105, 180, 0.35);
+}
+
+/* ===== C. 代码块美化：紫边圆角 + macOS 三色点 ===== */
+[data-testid="stChatMessage"] pre {
+    border: 1px solid rgba(123, 45, 142, 0.25) !important;
+    border-radius: 12px !important;
+    background: #2D1B36 !important;
+    position: relative;
+    padding-top: 28px !important;
+}
+/* 三色圆点：用伪元素画三个点 */
+[data-testid="stChatMessage"] pre::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #FF5F57;
+    box-shadow: 20px 0 0 #FEBC2E, 40px 0 0 #28C840;
+}
+/* 代码文字与复制按钮配色 */
+[data-testid="stChatMessage"] pre code {
+    color: #EFE3F7 !important;
+}
+[data-testid="stChatMessage"] pre [data-testid="stCopyActionButton"] {
+    color: #D9C7EF !important;
+}
+[data-testid="stChatMessage"] pre [data-testid="stCopyActionButton"]:hover {
+    color: #FFFFFF !important;
+}
+/* 行内代码：浅紫底 */
+[data-testid="stChatMessage"] :not(pre) > code {
+    background-color: #F3EBFA;
+    color: #7B2D8E;
+    border: 1px solid #D9C7EF;
+    border-radius: 6px;
+    padding: 1px 6px;
+}
+/* ============================================================
+   D. UI 打磨（2026-11-19 追加）：布局呼吸感 / 侧边栏 / 输入框 / 滚动条
+   ============================================================ */
+
+/* 主内容区：加大上方留白、限制阅读宽度更舒适 */
+[data-testid="stAppViewContainer"] > .main .block-container {
+    padding-top: 2.2rem;
+    padding-bottom: 3rem;
+    max-width: 1000px;
+}
+/* 标题区与正文字号的层级感 */
+h1 { letter-spacing: .5px; }
+[data-testid="stCaptionContainer"] { opacity: .85; }
+
+/* 侧边栏：卡片化分区，圆角加深 */
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] > div:has(> [data-testid="stWidgetLabel"]) {
+    background: rgba(255,255,255,.55);
+    border-radius: 12px;
+}
+[data-testid="stSidebar"] .stRadio > label,
+[data-testid="stSidebar"] .stSelectbox > label,
+[data-testid="stSidebar"] .stCheckbox > label {
+    font-weight: 600;
+    color: #4A1B5C;
+}
+/* 侧边栏里的分隔线更柔和 */
+[data-testid="stSidebar"] hr {
+    border: none;
+    border-top: 1px dashed rgba(123,45,142,.22);
+    margin: .8rem 0;
+}
+
+/* 输入框：圆角 + 聚焦光晕，更像“聊天工具” */
+[data-testid="stChatInput"] {
+    border-radius: 14px;
+    border: 1px solid rgba(123,45,142,.22) !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 4px 16px rgba(123,45,142,.10);
+    transition: box-shadow .2s ease, border-color .2s ease;
+}
+[data-testid="stChatInput"]:focus-within {
+    border-color: #7B2D8E !important;
+    box-shadow: 0 6px 22px rgba(123,45,142,.22);
+}
+
+/* 按钮：统一圆角与过渡（补充已有规则，不覆盖悬停配色） */
+.stButton > button { border-radius: 12px; }
+
+/* 展开器（参考来源/情报）：更轻盈的边与间距 */
+[data-testid="stExpander"] {
+    border-radius: 12px;
+    border: 1px solid rgba(123,45,142,.16);
+    overflow: hidden;
+}
+[data-testid="stExpander"] summary { font-weight: 600; color: #4A1B5C; }
+
+/* 滚动条：细 + 紫色，视觉更干净 */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: rgba(123,45,142,.28);
+    border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(123,45,142,.5); }
+
+/* 参考来源 / route 小字：更克制的辅助信息样式已在 app 内用 caption，这里统一字号色 */
+[data-testid="stCaptionContainer"] p { font-size: 12.5px; }
+
+/* 消息气泡间距微调：连续对话更连贯 */
+[data-testid="stChatMessage"] { margin-bottom: 10px; }
+
+/* ============================================================
+   D2. UI 打磨（2026-11-19 二次追加）：欢迎区留白 / 气泡 / 侧边栏 / 按钮 hover 一致
+   ============================================================ */
+
+/* 欢迎页留白：主标题更靠下、与简介拉开呼吸 */
+[data-testid="stAppViewContainer"] h1 {
+    margin-top: .5rem;
+    margin-bottom: .25rem;
+}
+[data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"] {
+    margin-bottom: .5rem;
+}
+
+/* 聊天气泡：间距再放宽一点，头像上对齐更稳 */
+[data-testid="stChatMessage"] { margin-bottom: 12px; }
+[data-testid="stChatMessage"] [data-testid="stChatMessageAvatar"] { margin-top: 2px; }
+
+/* 侧边栏分区：控制台标题下留白 + 展开器卡片化 */
+[data-testid="stSidebar"] h2 { margin-bottom: .4rem; }
+[data-testid="stSidebar"] [data-testid="stExpander"] {
+    background: rgba(255,255,255,.5);
+    border: 1px solid rgba(123,45,142,.14);
+    border-radius: 12px;
+    margin-bottom: .4rem;
+}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary:hover { color: #7B2D8E; }
+
+/* 输入框：hover 提亮 + 光晕，内部文字留白 */
+[data-testid="stChatInput"]:hover {
+    border-color: rgba(123,45,142,.4) !important;
+    box-shadow: 0 6px 18px rgba(123,45,142,.16);
+}
+[data-testid="stChatInput"] textarea { padding: .55rem .75rem !important; }
+
+/* 按钮 hover 一致：轻微上浮 + 柔和投影（不覆盖各按钮既有配色） */
+.stButton > button,
+[data-testid="stDownloadButton"] > button {
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.stButton > button:hover,
+[data-testid="stDownloadButton"] > button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(123,45,142,.18);
+}
+
+/* 滚动条收尾：拐角透明，横向细条一致 */
+::-webkit-scrollbar-corner { background: transparent; }

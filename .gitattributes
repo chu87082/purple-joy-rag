@@ -1,0 +1,19 @@
+# 统一换行：仓库内文本用 LF，Windows 检出时自动转 CRLF
+* text=auto eol=lf
+
+# 二进制素材不做换行转换
+*.gif binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.pkl binary
+*.xlsx binary
+*.docx binary
+*.pdf binary
+
+# 文档与代码显式声明
+*.md text eol=lf
+*.py text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.bat text eol=crlf

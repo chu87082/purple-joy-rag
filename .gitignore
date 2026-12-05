@@ -1,0 +1,19 @@
+.env
+__pycache__/
+*.pyc
+*.pkl
+*.bak-*
+knowledge/*/_raw/
+_test_*.py
+_experiment.py
+.fastembed_cache/
+temp_*/
+my_little_pony/*.cpp
+my_little_pony/*.xlsx
+my_little_pony/cpp
+my_little_pony/*.jpg
+my_little_pony/表情包学习*.md
+# 本地会话与收藏数据（个人数据，不入库）
+conversations.json
+favorites.json
+user_config.json
